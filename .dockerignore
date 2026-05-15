@@ -1,0 +1,11 @@
+.git
+.agent
+.idea
+.vscode
+target
+logs
+coverage
+dist
+Dockerfile*
+docker-compose*.yml
+*.log

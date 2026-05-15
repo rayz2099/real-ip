@@ -1,0 +1,19 @@
+services:
+  real-ip:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: real-ip:local
+    container_name: real-ip
+    restart: unless-stopped
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+    ports:
+      - ${HOST_PORT:-3000}:3000
+    healthcheck:
+      test: ["CMD", "real-ip-healthcheck"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
